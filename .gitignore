@@ -11,3 +11,4 @@ output.png
 
 latex.out/
 pdf/*.zip
+final_meshes/*.ply
