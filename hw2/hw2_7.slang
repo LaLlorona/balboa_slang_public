@@ -12,6 +12,9 @@ uniform float exponent;
 Texture2D<float4> Kd_texture;
 SamplerState Kd_sampler;
 
+static const float SHADOW_STEP_THRESHOLD = 0.3f;
+static const float3 SHADOW_COLOR = float3(0.9, 0.7, 0.7);
+
 struct VertexOutput
 {
     float4 position : SV_Position;
@@ -38,8 +41,8 @@ VertexOutput vertex_main(uint vid: SV_VertexID)
 [shader("fragment")]
 float4 fragment_main(VertexOutput input) : SV_Target
 {
-    // HW 2.7 TODO: implement
-    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, input.uv);
+    float2 flippedUV = float2(input.uv.x, 1 - input.uv.y);
+    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV);
     float3 albedoColor = albedoColorFloat4.xyz;
     float3 normalizedWorldNormal = normalize(input.world_normal);
     float3 diffuseColor = albedoColor * light_color * max(0, dot(normalizedWorldNormal, light_dir));
@@ -55,5 +58,14 @@ float4 fragment_main(VertexOutput input) : SV_Target
     float3 ambientColor = albedoColor * 0.2;
     float3 combinedColor = diffuseColor + ambientColor + specularColor;
 
-    return float4(combinedColor, 1.0);
+    // return float4(combinedColor, 1.0);
+    float nDotLAddOneMultiPlyZeroPointFive = (dot(normalizedWorldNormal, light_dir) + 1) * 0.5;
+
+    float4 colorAfterApplyingShadow = float4(albedoColor, 1.0);
+    if (nDotLAddOneMultiPlyZeroPointFive < SHADOW_STEP_THRESHOLD)
+    {
+        float3 albedoColorAfterApplyingShadow = albedoColor * SHADOW_COLOR;
+        colorAfterApplyingShadow = float4(albedoColorAfterApplyingShadow, 1);
+    }
+    return colorAfterApplyingShadow;
 }

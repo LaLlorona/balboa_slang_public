@@ -12,3 +12,8 @@ output.png
 latex.out/
 pdf/*.zip
 final_meshes/*.ply
+
+*.blend
+*.blend
+final/jinchenwu.blend
+final/jinchenwu.blend1
