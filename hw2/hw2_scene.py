@@ -290,6 +290,7 @@ def parse_scene(filename : str) -> Scene:
                 'Kd': [0.5, 0.5, 0.5],
                 'Ks': [0.5, 0.5, 0.5],
                 'exponent': 32.0,
+                'material_type': 'default',
                 **obj.get('material', {})
             }
             meshes.append(mesh)

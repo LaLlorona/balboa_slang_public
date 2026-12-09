@@ -1085,6 +1085,8 @@ def hw2_7(args):
         cam_to_world = baseCameraToWorld
         view_matrix = np.linalg.inv(baseCameraToWorld)
         render_pass = command_encoder.begin_render_pass(render_pass_desc)
+        
+        material_to_int_dict = {'default': 0, 'face': 1, 'eye': 2, 'hair': 3}
 
         for mesh, gpu_mesh, Kd_texture in zip(scene.meshes, gpu_meshes, Kd_textures):
             # HW 2.7 TODO: compute the model matrix
@@ -1121,6 +1123,7 @@ def hw2_7(args):
             cursor.find_field("Kd_sampler").write(Kd_sampler)
             cursor.find_field("Ks").write(spy.float3(mesh.material['Ks']))
             cursor.find_field("exponent").write(mesh.material['exponent'])
+            cursor.find_field("material_type").write(material_to_int_dict[mesh.material['material_type']])
 
             render_pass.set_render_state(gpu_mesh['render_state'])
             render_pass.draw_indexed(spy.DrawArguments({

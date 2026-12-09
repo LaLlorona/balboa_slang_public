@@ -9,11 +9,18 @@ uniform float3 light_color;
 uniform float3 camera_position;
 uniform float3 Ks;
 uniform float exponent;
+uniform int material_type;
 Texture2D<float4> Kd_texture;
 SamplerState Kd_sampler;
 
+// material_to_int_dict = {'default': 0, 'face': 1, 'eye': 2, 'hair': 3}
+
 static const float SHADOW_STEP_THRESHOLD = 0.3f;
 static const float3 SHADOW_COLOR = float3(0.9, 0.7, 0.7);
+static const int DEFAULT_MATERIAL = 0;
+static const int FACE_MATERIAL = 1;
+static const int EYE_MATERIAL = 2;
+static const int HAIR_MATERIAL = 3;
 
 struct VertexOutput
 {
@@ -38,8 +45,7 @@ VertexOutput vertex_main(uint vid: SV_VertexID)
     return VertexOutput(screenCoordinateAfterMVP, worldPosition, worldNormal, vertexUv);
 }
 
-[shader("fragment")]
-float4 fragment_main(VertexOutput input) : SV_Target
+float4 GetDefaultColor(VertexOutput input)
 {
     float2 flippedUV = float2(input.uv.x, 1 - input.uv.y);
     float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV);
@@ -68,4 +74,27 @@ float4 fragment_main(VertexOutput input) : SV_Target
         colorAfterApplyingShadow = float4(albedoColorAfterApplyingShadow, 1);
     }
     return colorAfterApplyingShadow;
+}
+float4 GetEyeMaterial(VertexOutput input)
+{
+    float2 flippedUV = float2(input.uv.x, 1 - input.uv.y);
+    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV);
+    return albedoColorFloat4;
+}
+
+[shader("fragment")]
+float4 fragment_main(VertexOutput input) : SV_Target
+{
+    switch (material_type)
+    {
+        case DEFAULT_MATERIAL:
+            return GetDefaultColor(input);
+        case FACE_MATERIAL:
+            return GetDefaultColor(input);
+        case EYE_MATERIAL:
+            return GetEyeMaterial(input);
+        case HAIR_MATERIAL:
+            return GetDefaultColor(input);
+    }
+    return float4(0, 0, 0, 1);
 }

@@ -171,6 +171,7 @@
         }
       ],
       "material": {
+        "material_type": "face",
         "texture": "../../final/textures/T_actor_chen_face_01_D.png",
         "Ks": [
           0.05,
@@ -215,6 +216,7 @@
         }
       ],
       "material": {
+        "material_type": "eye",
         "texture": "../../final/textures/T_actor_chen_iris_01_D.png",
         "Ks": [
           0.05,
@@ -259,6 +261,7 @@
         }
       ],
       "material": {
+        "material_type": "eye",
         "texture": "../../final/textures/T_actor_chen_iris_01_D.png",
         "Ks": [
           0.05,
@@ -303,6 +306,7 @@
         }
       ],
       "material": {
+        "material_type": "eye",
         "texture": "../../final/textures/T_actor_chen_face_01_D.png",
         "Ks": [
           0.05,
@@ -347,6 +351,7 @@
         }
       ],
       "material": {
+        "material_type": "default",
         "texture": "../../final/textures/T_actor_chen_face_01_D.png",
         "Ks": [
           0.05,
@@ -391,6 +396,7 @@
         }
       ],
       "material": {
+        "material_type": "default",
         "texture": "../../final/textures/T_actor_chen_face_01_D.png",
         "Ks": [
           0.05,
@@ -435,6 +441,7 @@
         }
       ],
       "material": {
+        "material_type": "hair",
         "texture": "../../final/textures/T_actor_chen_hair_01_D.png",
         "Ks": [
           0.05,
@@ -479,6 +486,7 @@
         }
       ],
       "material": {
+        "material_type": "default",
         "texture": "../../final/textures/T_actor_chen_body_01_D.png",
         "Ks": [
           0.05,
@@ -523,6 +531,7 @@
         }
       ],
       "material": {
+        "material_type": "default",
         "texture": "../../final/textures/T_actor_chen_cloth_01_D.png",
         "Ks": [
           0.05,
