@@ -179,7 +179,8 @@
           0.05,
           0.05
         ],
-        "exponent": 30.0
+        "exponent": 30.0,
+        "rd_texture": "../../final/textures/T_actor_common_face_01_RD.png"
       }
     },
     {
@@ -449,7 +450,9 @@
           0.05,
           0.05
         ],
-        "exponent": 30.0
+        "exponent": 30.0,
+        "rd_texture": "../../final/textures/T_actor_common_hair_01_RD.png",
+        "hair_noise_texture": "../../final/textures/T_actor_common_hairst_01_ST.png"
       }
     },
     {
@@ -494,7 +497,8 @@
           0.05,
           0.05
         ],
-        "exponent": 30.0
+        "exponent": 30.0,
+        "rd_texture": "../../final/textures/T_actor_common_body_01_RD.png"
       }
     },
     {
@@ -539,7 +543,9 @@
           0.05,
           0.05
         ],
-        "exponent": 30.0
+        "exponent": 30.0,
+        "rd_texture": "../../final/textures/T_actor_common_cloth_04_RD.png",
+        "p_texture": "../../final/textures/T_actor_chen_cloth_01_P.png"
       }
     }
   ]

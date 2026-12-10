@@ -934,16 +934,16 @@ def hw2_6(args):
         )
         image.save_png(args.output, color_image.to_numpy())
 
-def create_Kd_texture(slang_device, material, scene_dir, key = 'texture', fmt=spy.Format.rgba8_unorm_srgb):
+def create_Kd_texture(slang_device, material, scene_dir, key = 'texture', fmt=spy.Format.rgba8_unorm_srgb, fallback=None):
     if key in material:
         filename = os.path.join(scene_dir, material[key])
         rgba = np.asarray(
             Image.open(filename).convert('RGBA'),
             dtype=np.uint8)
     else:
-        color = material['Kd']
+        color = material['Kd'] if fallback is None else fallback
         rgba = np.array(
-            [[[*color, 1.0]]], dtype=np.float32)
+            [[[*color, 1.0][:4]]], dtype=np.float32)
         rgba = np.uint8(np.round(np.clip(rgba, 0, 1) * 255))
 
     height, width = rgba.shape[:2]
@@ -1080,7 +1080,40 @@ def hw2_7(args):
         for mesh in scene.meshes
     ]
 
+    rd_textures = [
+        create_Kd_texture(slang_device,
+                          mesh.material,
+                          os.path.dirname(args.scene),
+                          'rd_texture',
+                          fallback=(1.0, 1.0, 1.0))
+        for mesh in scene.meshes
+    ]
+
+    p_textures = [
+        create_Kd_texture(slang_device,
+                          mesh.material,
+                          os.path.dirname(args.scene),
+                          'p_texture',
+                          fmt=spy.Format.rgba8_unorm,
+                          fallback=(0.0, 0.0, 0.0, 0.5))
+        for mesh in scene.meshes
+    ]
+
+    # strand noise; 0.5 means no shift for meshes without 'hair_noise_texture'
+    hair_noise_textures = [
+        create_Kd_texture(slang_device,
+                          mesh.material,
+                          os.path.dirname(args.scene),
+                          'hair_noise_texture',
+                          fmt=spy.Format.rgba8_unorm,
+                          fallback=(0.5, 0.5, 0.5))
+        for mesh in scene.meshes
+    ]
+
     Kd_sampler = slang_device.create_sampler()
+    rd_sampler = slang_device.create_sampler(
+        address_u=spy.TextureAddressingMode.clamp_to_edge,
+        address_v=spy.TextureAddressingMode.clamp_to_edge)
 
     def render_frame(command_encoder, t):
         t = t % scene.duration
@@ -1097,7 +1130,9 @@ def hw2_7(args):
         
         material_to_int_dict = {'default': 0, 'face': 1, 'eye': 2, 'hair': 3}
 
-        for mesh, gpu_mesh, Kd_texture, sdf_texture in zip(scene.meshes, gpu_meshes, Kd_textures, sdf_textures):
+        for mesh, gpu_mesh, Kd_texture, sdf_texture, rd_texture, p_texture, hair_noise_texture in zip(
+                scene.meshes, gpu_meshes, Kd_textures, sdf_textures, rd_textures, p_textures,
+                hair_noise_textures):
             # HW 2.7 TODO: compute the model matrix
             # remember to handle animation if keyframes exist
 
@@ -1131,7 +1166,11 @@ def hw2_7(args):
             cursor.find_field("Kd_texture").write(Kd_texture)
             cursor.find_field("sdf_texture").write(sdf_texture)
             cursor.find_field("Kd_sampler").write(Kd_sampler)
+            cursor.find_field("rd_texture").write(rd_texture)
+            cursor.find_field("rd_sampler").write(rd_sampler)
             cursor.find_field("Ks").write(spy.float3(mesh.material['Ks']))
+            cursor.find_field("p_texture").write(p_texture)
+            cursor.find_field("hair_noise_texture").write(hair_noise_texture)
             cursor.find_field("exponent").write(mesh.material['exponent'])
             cursor.find_field("material_type").write(material_to_int_dict[mesh.material['material_type']])
 
