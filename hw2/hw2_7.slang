@@ -11,6 +11,7 @@ uniform float3 Ks;
 uniform float exponent;
 uniform int material_type;
 Texture2D<float4> Kd_texture;
+Texture2D<float4> sdf_texture;
 SamplerState Kd_sampler;
 
 // material_to_int_dict = {'default': 0, 'face': 1, 'eye': 2, 'hair': 3}
@@ -51,19 +52,6 @@ float4 GetDefaultColor(VertexOutput input)
     float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV);
     float3 albedoColor = albedoColorFloat4.xyz;
     float3 normalizedWorldNormal = normalize(input.world_normal);
-    float3 diffuseColor = albedoColor * light_color * max(0, dot(normalizedWorldNormal, light_dir));
-
-    float3 specularColor = float3(0);
-    float3 reflectionDirection = 2 * dot(normalizedWorldNormal, light_dir) * normalizedWorldNormal - light_dir;
-    float3 viewVector = normalize(camera_position - input.world_position);
-    if (dot(normalizedWorldNormal, light_dir) > 0)
-    {
-        specularColor = Ks * light_color * pow(max(0, dot(reflectionDirection, viewVector)), exponent);
-    }
-
-    float3 ambientColor = albedoColor * 0.2;
-    float3 combinedColor = diffuseColor + ambientColor + specularColor;
-
     // return float4(combinedColor, 1.0);
     float nDotLAddOneMultiPlyZeroPointFive = (dot(normalizedWorldNormal, light_dir) + 1) * 0.5;
 
@@ -82,6 +70,45 @@ float4 GetEyeMaterial(VertexOutput input)
     return albedoColorFloat4;
 }
 
+float3 GetFloat3FromFloat4(float4 homogenousFloat4)
+{
+    return float3(homogenousFloat4.x, homogenousFloat4.y, homogenousFloat4.z);
+}
+
+float4 GetFaceMaterial(VertexOutput input)
+{
+    float4 modelFrontWorldCoordinate = mul(model_matrix, float4(0, 0, 1, 0));
+    float4 modelRightWorldCoordinate = mul(model_matrix, float4(-1, 0, 0, 0));
+    float4 normalizedRight = normalize(float4(modelRightWorldCoordinate.x, 0, modelRightWorldCoordinate.z, 0));
+    float3 lightDirectionWithoutY = float3(light_dir.x, 0, light_dir.z);
+    float2 uvCoordinate = float2(input.uv.x, 1 - input.uv.y);
+    float2 uvCoordinateForFacialSDF = float2(input.uv.x, 1 - input.uv.y);
+    if (dot(GetFloat3FromFloat4(normalizedRight), lightDirectionWithoutY) < 0)
+    {
+        uvCoordinateForFacialSDF = float2(1 - input.uv.x, 1 - input.uv.y);
+    }
+
+    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, uvCoordinate);
+    float3 albedoColor = albedoColorFloat4.xyz;
+
+    float4 normalizedFront = normalize(float4(modelFrontWorldCoordinate.x, 0, modelFrontWorldCoordinate.z, 0));
+
+    float threshold = (1 - dot(GetFloat3FromFloat4(normalizedFront), lightDirectionWithoutY)) / 2;
+
+    float sdfSamplingValue = (sdf_texture.Sample(Kd_sampler, uvCoordinateForFacialSDF).r + sdf_texture.Sample(Kd_sampler, uvCoordinateForFacialSDF).g) / 2;
+
+    // no shadow
+    if (sdfSamplingValue > threshold)
+    {
+        return float4(albedoColor, 1.0);
+    }
+    // shadow
+    else
+    {
+        float3 albedoColorAfterApplyingShadow = albedoColor * SHADOW_COLOR;
+        return float4(albedoColorAfterApplyingShadow, 1.0);
+    }
+}
 [shader("fragment")]
 float4 fragment_main(VertexOutput input) : SV_Target
 {
@@ -90,7 +117,8 @@ float4 fragment_main(VertexOutput input) : SV_Target
         case DEFAULT_MATERIAL:
             return GetDefaultColor(input);
         case FACE_MATERIAL:
-            return GetDefaultColor(input);
+            // return GetDefaultColor(input);
+            return GetFaceMaterial(input);
         case EYE_MATERIAL:
             return GetEyeMaterial(input);
         case HAIR_MATERIAL:

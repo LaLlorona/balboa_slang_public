@@ -934,9 +934,9 @@ def hw2_6(args):
         )
         image.save_png(args.output, color_image.to_numpy())
 
-def create_Kd_texture(slang_device, material, scene_dir):
-    if 'texture' in material:
-        filename = os.path.join(scene_dir, material['texture'])
+def create_Kd_texture(slang_device, material, scene_dir, key = 'texture', fmt=spy.Format.rgba8_unorm_srgb):
+    if key in material:
+        filename = os.path.join(scene_dir, material[key])
         rgba = np.asarray(
             Image.open(filename).convert('RGBA'),
             dtype=np.uint8)
@@ -951,7 +951,7 @@ def create_Kd_texture(slang_device, material, scene_dir):
     return slang_device.create_texture(
         width=width,
         height=height,
-        format=spy.Format.rgba8_unorm_srgb,
+        format=fmt,
         usage=spy.TextureUsage.shader_resource,
         data=np.array(rgba, dtype=np.uint8, copy=True, order='C').ravel()
     )
@@ -1071,6 +1071,15 @@ def hw2_7(args):
         for mesh in scene.meshes
     ]
 
+    sdf_textures = [
+        create_Kd_texture(slang_device,
+                          mesh.material,
+                          os.path.dirname(args.scene),
+                          'sdf_texture',
+                          spy.Format.rgba8_unorm)
+        for mesh in scene.meshes
+    ]
+
     Kd_sampler = slang_device.create_sampler()
 
     def render_frame(command_encoder, t):
@@ -1088,7 +1097,7 @@ def hw2_7(args):
         
         material_to_int_dict = {'default': 0, 'face': 1, 'eye': 2, 'hair': 3}
 
-        for mesh, gpu_mesh, Kd_texture in zip(scene.meshes, gpu_meshes, Kd_textures):
+        for mesh, gpu_mesh, Kd_texture, sdf_texture in zip(scene.meshes, gpu_meshes, Kd_textures, sdf_textures):
             # HW 2.7 TODO: compute the model matrix
             # remember to handle animation if keyframes exist
 
@@ -1120,6 +1129,7 @@ def hw2_7(args):
                 spy.float3(cam_to_world[:3, 3]))
 
             cursor.find_field("Kd_texture").write(Kd_texture)
+            cursor.find_field("sdf_texture").write(sdf_texture)
             cursor.find_field("Kd_sampler").write(Kd_sampler)
             cursor.find_field("Ks").write(spy.float3(mesh.material['Ks']))
             cursor.find_field("exponent").write(mesh.material['exponent'])

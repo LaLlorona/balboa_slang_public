@@ -1,0 +1,546 @@
+{
+  "duration": 8.0,
+  "camera": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "s": 0.075,
+    "z_near": 0.001,
+    "transform": [
+      {
+        "lookat": {
+          "position": [
+            0,
+            1.535,
+            2.0
+          ],
+          "target": [
+            0,
+            1.535,
+            -0.1
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    ],
+    "transform_keyframes": [
+      {
+        "time": 0.0,
+        "transform": [
+          {
+            "lookat": {
+              "position": [
+                0,
+                1.535,
+                2.0
+              ],
+              "target": [
+                0,
+                1.535,
+                -0.1
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "rotate_y": [
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "time": 4.0,
+        "transform": [
+          {
+            "lookat": {
+              "position": [
+                0,
+                1.535,
+                2.0
+              ],
+              "target": [
+                0,
+                1.535,
+                -0.1
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "rotate_y": [
+              180.0
+            ]
+          }
+        ]
+      },
+      {
+        "time": 8.0,
+        "transform": [
+          {
+            "lookat": {
+              "position": [
+                0,
+                1.535,
+                2.0
+              ],
+              "target": [
+                0,
+                1.535,
+                -0.1
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "rotate_y": [
+              360.0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "background": [
+    0.08,
+    0.1,
+    0.14
+  ],
+  "light": {
+    "light_dir": [
+      0.45,
+      0.65,
+      0.62
+    ],
+    "light_color": [
+      1,
+      1,
+      1
+    ]
+  },
+  "objects": [
+    {
+      "filename": "../../final/ply_export/001_face.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "face",
+        "texture": "../../final/textures/T_actor_chen_face_01_D.png",
+        "sdf_texture": "../../final/textures/T_actor_common_female_face_01_SDF.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final/ply_export/002_eye.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "eye",
+        "texture": "../../final/textures/T_actor_chen_iris_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final/ply_export/003_eye_hl.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "eye",
+        "texture": "../../final/textures/T_actor_chen_iris_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final/ply_export/004_eye_white.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "eye",
+        "texture": "../../final/textures/T_actor_chen_face_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final/ply_export/006_lash_brow.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "default",
+        "texture": "../../final/textures/T_actor_chen_face_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final/ply_export/007_mouth_inner.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "default",
+        "texture": "../../final/textures/T_actor_chen_face_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final/ply_export/008_hair.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "hair",
+        "texture": "../../final/textures/T_actor_chen_hair_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final/ply_export/010_skin.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "default",
+        "texture": "../../final/textures/T_actor_chen_body_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    },
+    {
+      "filename": "../../final_meshes/011_cloth.ply",
+      "transform_keyframes": [
+        {
+          "time": 0.0,
+          "transform": [
+            {
+              "rotate_y": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 4.0,
+          "transform": [
+            {
+              "rotate_y": [
+                180.0
+              ]
+            }
+          ]
+        },
+        {
+          "time": 8.0,
+          "transform": [
+            {
+              "rotate_y": [
+                360.0
+              ]
+            }
+          ]
+        }
+      ],
+      "material": {
+        "material_type": "default",
+        "texture": "../../final/textures/T_actor_chen_cloth_01_D.png",
+        "Ks": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "exponent": 30.0
+      }
+    }
+  ]
+}
