@@ -1037,6 +1037,28 @@ def hw2_7(args):
         }),
     )
 
+    outline_program = slang_device.load_program(
+        "hw2/hw2_7.slang",
+        ["outline_vertex", "outline_fragment"]
+    )
+    outline_pipeline = slang_device.create_render_pipeline(
+        program=outline_program,
+        input_layout=None,
+        primitive_topology=spy.PrimitiveTopology.triangle_list,
+        targets=[
+            spy.ColorTargetDesc({"format": color_image.format})
+        ],
+        depth_stencil=spy.DepthStencilDesc({
+            "format": spy.Format.d32_float,
+            "depth_test_enable": True,
+            "depth_write_enable": True,
+            "depth_func": spy.ComparisonFunc.less,
+        }),
+        rasterizer=spy.RasterizerDesc({
+            "cull_mode": spy.CullMode.front
+        }),
+    )
+
     render_pass_desc = spy.RenderPassDesc({
         'color_attachments': [
             spy.RenderPassColorAttachment({
@@ -1180,6 +1202,18 @@ def hw2_7(args):
                 "instance_count": 1,
                 "start_index_location": 0,
             }))
+
+            if mesh.material['material_type'] != 'eye':
+                cursor = spy.ShaderCursor(render_pass.bind_pipeline(outline_pipeline))
+                cursor.find_field("MVP").write(spy.float4x4(MVP))
+                cursor.find_field("vertices").write(gpu_mesh['vertices'])
+                cursor.find_field("vertex_normals").write(gpu_mesh['vertex_normals'])
+                render_pass.set_render_state(gpu_mesh['render_state'])
+                render_pass.draw_indexed(spy.DrawArguments({
+                    "vertex_count": 3 * len(mesh.faces),
+                    "instance_count": 1,
+                    "start_index_location": 0,
+                }))
 
         render_pass.end()
 

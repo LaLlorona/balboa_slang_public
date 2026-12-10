@@ -26,6 +26,9 @@ static const int DEFAULT_MATERIAL = 0;
 static const int FACE_MATERIAL = 1;
 static const int EYE_MATERIAL = 2;
 static const int HAIR_MATERIAL = 3;
+static const float albedo_color_increase = 1.8f;
+static const float OUTLINE_WIDTH = 0.001;
+static const float3 OUTLINE_COLOR = float3(0.05, 0.03, 0.03);
 
 struct VertexOutput
 {
@@ -54,7 +57,7 @@ float4 GetDefaultColor(VertexOutput input)
 {
     float2 flippedUV = float2(input.uv.x, 1 - input.uv.y);
     float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV);
-    float3 albedoColor = albedoColorFloat4.xyz;
+    float3 albedoColor = albedoColorFloat4.xyz * albedo_color_increase;
     float3 normalizedWorldNormal = normalize(input.world_normal);
     // return float4(combinedColor, 1.0);
     float nDotLAddOneMultiPlyZeroPointFive = (dot(normalizedWorldNormal, light_dir) + 1) * 0.5;
@@ -83,7 +86,7 @@ float4 GetDefaultColor(VertexOutput input)
 float4 GetEyeMaterial(VertexOutput input)
 {
     float2 flippedUV = float2(input.uv.x, 1 - input.uv.y);
-    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV);
+    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV) * albedo_color_increase;
     return albedoColorFloat4;
 }
 
@@ -94,7 +97,7 @@ float3 GetFloat3FromFloat4(float4 homogenousFloat4)
 float4 GetHairMaterial(VertexOutput input)
 {
     float2 flippedUV = float2(input.uv.x, 1 - input.uv.y);
-    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV);
+    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, flippedUV) * albedo_color_increase;
     float3 albedoColor = albedoColorFloat4.xyz;
     float3 normalizedWorldNormal = normalize(input.world_normal);
     // return float4(combinedColor, 1.0);
@@ -134,7 +137,7 @@ float4 GetFaceMaterial(VertexOutput input)
         uvCoordinateForFacialSDF = float2(1 - input.uv.x, 1 - input.uv.y);
     }
 
-    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, uvCoordinate);
+    float4 albedoColorFloat4 = Kd_texture.Sample(Kd_sampler, uvCoordinate) * albedo_color_increase;
     float3 albedoColor = albedoColorFloat4.xyz;
 
     float4 normalizedFront = normalize(float4(modelFrontWorldCoordinate.x, 0, modelFrontWorldCoordinate.z, 0));
@@ -176,4 +179,17 @@ float4 fragment_main(VertexOutput input) : SV_Target
             return GetHairMaterial(input);
     }
     return float4(0, 0, 0, 1);
+}
+
+[shader("vertex")]
+float4 outline_vertex(uint vid: SV_VertexID) : SV_Position
+{
+    float3 position = vertices[vid] + normalize(vertex_normals[vid]) * OUTLINE_WIDTH;
+    return mul(MVP, float4(position, 1));
+}
+
+[shader("fragment")]
+float4 outline_fragment() : SV_Target
+{
+    return float4(OUTLINE_COLOR, 1);
 }
