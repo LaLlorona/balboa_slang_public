@@ -114,7 +114,7 @@ float4 GetHairMaterial(VertexOutput input)
     float3 upVector = float3(0, 1, 0);
     float3 hairStrandDirection = normalize(upVector - normalizedWorldNormal * dot(upVector, normalizedWorldNormal));
     float noise = hair_noise_texture.Sample(Kd_sampler, flippedUV).r;
-    float3 T = normalize(hairStrandDirection + normalizedWorldNormal * (noise - 0.5) * 0.0);
+    float3 T = normalize(hairStrandDirection + normalizedWorldNormal * (noise - 0.5));
     float3 H = normalize(viewVector + light_dir);
 
     float TdotH = dot(T, H);
